@@ -1,258 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Xin Shen | Graph Learning & Network Science</title>
-
+  <meta name="description" content="Xin Shen, PhD student at Uppsala University. Research on graph learning, probabilistic networks and explainability.">
+  <title>Xin Shen | Graph Learning &amp; Network Science</title>
+  <link rel="icon" href="https://xins3.github.io/infinity.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <style>
-    /* ---------- Colours and typography ---------- */
-    :root {
-      --text: #333;
-      --muted: #666;
-      --accent: #527a35;
-      --border: #e5e5e5;
-    }
-
+    /* Standalone layout based on the observed AcademicPages proportions.
+       No Jekyll installation or scripts are needed. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 18px; scroll-behavior: smooth; }
     body {
       margin: 0;
-      color: var(--text);
-      background: white;
-      font-family: Arial, sans-serif;
-      line-height: 1.65;
+      color: #494e52;
+      background: #fff;
+      font-family: -apple-system, ".SFNSText-Regular", "San Francisco", Roboto,
+                   "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+      line-height: 1.5;
     }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* ---------- Sidebar and main content ---------- */
-    .page {
+    a { color: #52adc8; text-decoration: underline; }
+    a:hover { color: #3e8296; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #52adc8; outline-offset: 4px; }
+    p { margin: 0 0 1.3em; }
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+    h1 { margin: 0 0 .5em; font-size: 1.563em; }
+    h2 { margin: 2em 0 .5em; padding-bottom: .5em; border-bottom: 1px solid #f2f3f3; font-size: 1.25em; }
+    h3 { margin: 2em 0 1em; font-size: 1em; }
+    ul { margin: 0 0 1.3em; padding-left: 40px; }
+    li { margin-bottom: .5em; }
+    section { scroll-margin-top: 24px; }
+    .masthead { border-bottom: 1px solid #f2f3f3; }
+    .masthead__inner { max-width: 1280px; margin: auto; padding: 18px; }
+    .site-title { display: inline-block; padding: 9px 0; color: #7a8288; font-weight: 700; text-decoration: none; }
+    .site-title:hover { color: #494e52; text-decoration: none; }
+    .layout {
       display: grid;
-      grid-template-columns: 230px minmax(0, 1fr);
-      gap: 64px;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 56px 28px;
+      grid-template-columns: 15.254237% minmax(0, 1fr);
+      column-gap: 1.694915%;
+      max-width: 1280px;
+      margin: 36px auto 0;
+      padding: 0 18px;
     }
-
-    .profile {
-      position: sticky;
-      top: 40px;
-      align-self: start;
+    .profile { align-self: start; position: sticky; top: 36px; margin-bottom: 18px; }
+    .profile__photo { display: block; width: 175px; max-width: 100%; height: auto; padding: 5px; border: 1px solid #f2f3f3; border-radius: 50%; }
+    .profile__name { margin: 10px 0 0; font-size: 1em; }
+    .profile__bio { margin: 10px 0 20px; font-size: .75em; }
+    .profile__links { margin: 0; padding: 0; list-style: none; }
+    .profile__links li { margin: 0; padding: 4px 0; font-size: .75em; }
+    .profile__links a { color: inherit; text-decoration: none; }
+    .profile__links a:hover { text-decoration: underline; }
+    .profile__links i { width: 18px; margin-right: 3px; text-align: center; }
+    .content { min-width: 0; padding-left: 5.102041%; padding-right: 20.408163%; }
+    .news-item h3 { margin-top: 2em; }
+    .news-item time { font-size: .8em; color: #7a8288; font-weight: 400; }
+    details { margin: 0 0 1.3em; }
+    summary { width: fit-content; cursor: pointer; }
+    details[open] summary { margin-bottom: .75em; }
+    details p:last-child { margin-bottom: 0; }
+    .publication { margin-bottom: 1.3em; }
+    .status { font-size: .85em; color: #7a8288; margin-top: -.5em; }
+    .footer { margin-top: 60px; padding: 28px 18px 40px; border-top: 1px solid #bdc1c4; background: #f2f3f3; color: #7a8288; font-size: .6875em; }
+    .footer__inner { max-width: 1244px; margin: auto; }
+    @media (min-width: 1280px) { html { font-size: 20px; } }
+    @media (min-width: 768px) and (max-width: 1023px) { html { font-size: 16px; } }
+    @media (min-width: 925px) and (max-width: 1023px) { .content { padding-right: 5.102041%; } }
+    @media (max-width: 924px) {
+      .layout { grid-template-columns: 1fr; gap: 30px; }
+      .profile { position: static; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0 20px; }
+      .profile__photo { grid-row: 1 / 4; width: 110px; }
+      .profile__name { margin-top: 0; }
+      .profile__bio { margin: 8px 0 12px; }
+      .profile__links { grid-column: 2; }
+      .profile__links li { display: inline-block; margin-right: 12px; }
+      .content { padding: 0; max-width: 760px; }
     }
-
-    .profile img {
-      width: 170px;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 50%;
-    }
-
-    .profile h1 {
-      margin-bottom: 4px;
-      font-size: 28px;
-    }
-
-    .profile p {
-      margin-top: 0;
-      color: var(--muted);
-    }
-
-    .profile-links a,
-    .navigation a {
-      display: block;
-      margin: 8px 0;
-    }
-
-    .navigation {
-      margin-top: 28px;
-    }
-
-    /* ---------- Content sections ---------- */
-    section {
-      margin-bottom: 44px;
-      scroll-margin-top: 24px;
-    }
-
-    h2 {
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .project {
-      margin-bottom: 28px;
-    }
-
-    .project h3 {
-      margin-bottom: 6px;
-    }
-
-    .status,
-    time {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* ---------- Mobile layout ---------- */
-    @media (max-width: 760px) {
-      .page {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 28px 20px;
-      }
-
-      .profile {
-        position: static;
-      }
-    }
+    @media (max-width: 767px) { html { font-size: 16px; } .masthead__inner { padding: 14px 18px; } .layout { margin-top: 24px; } }
+    @media (max-width: 420px) { .profile { grid-template-columns: 85px minmax(0,1fr); gap: 0 14px; } .profile__photo { width: 85px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
-
 <body>
-  <div class="page">
+  <header class="masthead">
+    <div class="masthead__inner"><a class="site-title" href="#about">Xin Shen</a></div>
+  </header>
 
-    <!-- LEFT: Profile, contact links and navigation -->
-    <aside class="profile">
-      <img src="xinshen.png" alt="Xin Shen">
-
-      <h1>Xin Shen</h1>
-      <p>PhD student at Uppsala University</p>
-      <p>Uppsala, Sweden</p>
-
-      <div class="profile-links">
-        <a href="mailto:xin.shen@it.uu.se">Email</a>
-        <a href="https://github.com/XINS3">GitHub</a>
-        <a href="./Xin_Shen_CV_2027_internship.pdf">CV</a>
-        <!-- Add your verified Google Scholar link here -->
-      </div>
-
-      <nav class="navigation" aria-label="Page sections">
-  <a href="#about">About</a>
-  <a href="#news">News</a>
-  <a href="#research">Research</a>
-  <a href="#publications">Publications</a>
-  <a href="#technical">Technical experience</a>
-  <a href="#teaching">Teaching</a>
-</nav>
+  <div class="layout">
+    <aside class="profile" aria-label="Profile and contact links">
+      <!-- Uses your existing public photo and preserves its natural proportions. -->
+      <img class="profile__photo" src="https://xins3.github.io/xinshen.png" alt="Xin Shen">
+      <h2 class="profile__name" style="border:0;padding:0">Xin Shen</h2>
+      <p class="profile__bio">PhD student at Uppsala University</p>
+      <ul class="profile__links">
+        <li><i class="fa fa-map-marker" aria-hidden="true"></i>Uppsala, Sweden</li>
+        <li><i class="fa fa-university" aria-hidden="true"></i>Uppsala University</li>
+        <li><i class="fa fa-users" aria-hidden="true"></i>Member of CNDS</li>
+        <li><a href="mailto:xin.shen@it.uu.se"><i class="fa fa-envelope" aria-hidden="true"></i>Email</a></li>
+        <li><a href="https://github.com/XINS3"><i class="fa fa-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="./Xin_Shen_CV_2027_internship.pdf"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>CV</a></li>
+      </ul>
     </aside>
 
-    <!-- RIGHT: Main content -->
-    <main>
-
-  <section id="about">
-    <h2>Hi! I'm Xin.</h2>
-
-    <p>
-      I am a fifth-year PhD student at Uppsala University,
-      supervised by
-      <a href="https://www.uu.se/en/contact-and-organisation/staff.html?query=N24-1270">Ece Calikus</a>
-      and
-      <a href="http://user.it.uu.se/~chrohner/">Christian Rohner</a>,
-      and a member of <a href="https://www.cnds.se/w/cn">CNDS</a>.
-    </p>
-
-    <p>
-      I am interested in understanding and learning from networks,
-      particularly when their connections are uncertain.
-      My research brings together network analysis, machine learning
-      and statistics, with a focus on clustering, link prediction
-      and explainability.
-      I develop algorithms and implement and evaluate models
-      for social and biological networks.
-      Currently, I am building graph neural network predictors
-      and counterfactual explainers for uncertain
-      protein–protein interaction networks.
-    </p>
-  </section>
-
+    <main class="content">
+      <section id="about">
+        <h1>Hi, I’m Xin.</h1>
+        <p>I am a fifth-year PhD student at Uppsala University, supervised by
+          <a href="https://www.uu.se/en/contact-and-organisation/staff.html?query=N24-1270">Ece Calikus</a>
+          and <a href="http://user.it.uu.se/~chrohner/">Christian Rohner</a>, and a member of CNDS.
+          I received my B.Eng. in Computer Science and Technology from Ningbo University, China, in 2022,
+          where I was advised by <a href="https://chengbinpeng.wordpress.com/">Chengbin Peng</a>.</p>
+        <p>I am interested in understanding and learning from networks, particularly when their connections are uncertain.
+          My research brings together network analysis, machine learning and statistics, with a focus on clustering,
+          link prediction and explainability. I develop algorithms and implement and evaluate models for social and biological networks.
+          Currently, I am building graph neural network predictors and counterfactual explainers for uncertain protein–protein interaction networks.</p>
       </section>
 
       <section id="news">
         <h2>News</h2>
-
-        <ul>
-          <li>
-            <time>December 2026</time>:
-            My paper on clustering uncertain networks was accepted
-            in Applied Network Science.
-          </li>
-
-          <li>
-            <time datetime="2026-12-02">2 December 2026</time>:
-            I presented “Algorithms, analysis and applications in
-            uncertain networks” at
-            <a href="https://fskerman.github.io/networksday.html">
-              Networks Day 2026
-            </a>.
-          </li>
-
-          <!-- Selected earlier milestones, newest first -->
-        </ul>
+        <article class="news-item">
+          <h3>🎉 Clustering uncertain networks accepted in Applied Network Science</h3>
+          <ul>
+            <li><time datetime="2026-12">December 2026</time> — Our paper <em>Clustering uncertain networks: structure, distributions, and the challenge of probabilistic ground truth</em> has been accepted in Applied Network Science.</li>
+            <li>We benchmark probabilistic and weighted clustering methods to investigate how uncertainty and edge-probability distributions affect their performance.</li>
+            <li><a href="https://github.com/XINS3/Benchmarking-Clustering-Methods-for-Uncertain-Networks">Code and data</a></li>
+          </ul>
+          <details><summary>More info</summary>
+            <p>The benchmark compares eight methods across nine real and synthetic datasets using three evaluation metrics.
+              We examine community strength, cluster count and different edge-probability distributions.</p>
+          </details>
+        </article>
+        <article class="news-item">
+          <h3>🎤 Lightning talk at Networks Day 2026</h3>
+          <ul>
+            <li><time datetime="2026-12-02">2 December 2026</time> — I presented <em>Algorithms, analysis and applications in uncertain networks</em> at Uppsala University.</li>
+            <li><a href="https://fskerman.github.io/networksday.html">Event programme</a></li>
+          </ul>
+        </article>
+        <article class="news-item">
+          <h3>📄 Expected modularity paper published in Scientific Reports</h3>
+          <ul>
+            <li><time datetime="2025-05">May 2025</time> — Our paper <em>On the accurate computation of expected modularity in probabilistic networks</em> was published in Scientific Reports.</li>
+            <li><a href="https://www.nature.com/articles/s41598-025-99114-5">Paper</a></li>
+          </ul>
+        </article>
       </section>
 
       <section id="research">
         <h2>Selected research</h2>
-
-        <article class="project">
+        <article>
           <h3>Counterfactual explanations on uncertain graphs</h3>
           <p class="status">Ongoing PhD research</p>
-
-          <!-- Research question -->
-          <!-- Your method and implementation -->
-          <!-- Validated findings when ready -->
-          <!-- Public code link when available -->
+          <p>How can we explain a predicted link confidence when the graph itself is uncertain?
+            I build a GNN predictor that averages over sampled possible worlds, together with a gradient-based explainer
+            that changes neighbouring edge probabilities to shift a prediction by a specified amount.</p>
+          <details><summary>More info</summary>
+            <p>The predictor uses a relational GCN, and the explainer optimises edge probabilities within two-hop neighbourhoods
+              using a Gumbel-sigmoid relaxation. The project is applied to protein–protein interaction networks.</p>
+          </details>
         </article>
-
-        <article class="project">
+        <article>
           <h3>Benchmarking clustering on uncertain networks</h3>
           <p class="status">Applied Network Science · Accepted</p>
-
-          <!-- Why the comparison matters -->
-          <!-- Benchmark design and main findings -->
-          <!-- Paper and code links -->
+          <p>I designed a benchmark to compare probabilistic and weighted clustering algorithms under different network structures
+            and probability distributions, investigating when modelling edge uncertainty changes clustering outcomes.</p>
+          <p><a href="https://github.com/XINS3/Benchmarking-Clustering-Methods-for-Uncertain-Networks">Code and data</a></p>
         </article>
-
-        <article class="project">
+        <article>
           <h3>Exact expected modularity in probabilistic networks</h3>
           <p class="status">Scientific Reports · 2025</p>
-
-          <!-- Computational problem -->
-          <!-- Exact algorithm and efficiency improvement -->
-          <!-- Paper and code links -->
+          <p>I developed an exact algorithm that reduces expected modularity computation from exponential to polynomial time,
+            using possible-world partitioning and the Poisson binomial distribution.</p>
+          <p><a href="https://www.nature.com/articles/s41598-025-99114-5">Paper</a></p>
         </article>
-
       </section>
 
       <section id="publications">
         <h2>Publications</h2>
-
-        <!-- Full citations, newest first -->
-        <!-- Include undergraduate core–periphery papers -->
-        <!-- Clearly distinguish accepted and published work -->
+        <p class="publication"><strong>Shen, X.</strong>, Calikus, E., Magnani, M., &amp; Rohner, C.
+          <em>Clustering uncertain networks: structure, distributions, and the challenge of probabilistic ground truth.</em>
+          Applied Network Science. Accepted.</p>
+        <p class="publication"><strong>Shen, X.</strong>, Magnani, M., Rohner, C., &amp; Skerman, F. (2025).
+          <a href="https://www.nature.com/articles/s41598-025-99114-5">On the accurate computation of expected modularity in probabilistic networks.</a>
+          Scientific Reports, 15, 19062.</p>
+        <p class="publication">Kaveh, A., <strong>Shen, X.</strong>, Magnani, M., &amp; Rohner, C.
+          <em>Probabilistic social networks.</em> Encyclopedia of Social Network Analysis and Mining. Accepted.</p>
+        <p class="publication"><strong>Shen, X.</strong>, Aliko, S., Han, Y., Skipper, J. I., &amp; Peng, C. (2022).
+          <em>Finding core–periphery structures with node influences.</em>
+          IEEE Transactions on Network Science and Engineering, 9(2), 875–887.</p>
+        <p class="publication"><strong>Shen, X.</strong>, Han, Y., Li, W., Wong, K. C., &amp; Peng, C. (2021).
+          <em>Finding core–periphery structures in large networks.</em> Physica A, 581, 126224.</p>
       </section>
 
       <section id="technical">
         <h2>Technical experience</h2>
-
-        <!-- Python, PyTorch and PyTorch Geometric -->
-        <!-- Model training, benchmarking and evaluation -->
-        <!-- Linux, Slurm and remote GPU computing -->
+        <ul>
+          <li><strong>Programming and ML:</strong> Python, PyTorch and PyTorch Geometric.</li>
+          <li><strong>Research:</strong> graph neural networks, clustering, link prediction, counterfactual explanations and Monte Carlo methods.</li>
+          <li><strong>Computing:</strong> Linux, SSH, Slurm and model training on remote GPU nodes, including UPPMAX, Alvis and Arrhenius.</li>
+        </ul>
       </section>
 
       <section id="teaching">
         <h2>Teaching</h2>
-
-        <!-- Compact list of courses and teaching years -->
+        <p>Teaching assistant at Uppsala University:</p>
+        <ul>
+          <li>Data Mining I — 2023, 2026.</li>
+          <li>Database Design — 2024–2026.</li>
+          <li>Program Design and Data Structures — 2023.</li>
+          <li>Independent Project in Sociotechnical Systems Engineering — 2023.</li>
+        </ul>
       </section>
-
     </main>
   </div>
+
+  <footer class="footer"><div class="footer__inner">© 2026 Xin Shen</div></footer>
 </body>
 </html>
